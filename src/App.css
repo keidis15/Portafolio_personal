@@ -1,0 +1,3 @@
+.content-wrapper {
+  min-height: calc(100vh - 150px); /* Ajusta los 150px según la altura de tu Navbar+Footer */
+}
