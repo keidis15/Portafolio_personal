@@ -3,7 +3,7 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import { NavLink } from 'react-router-dom';
 
-export default function navBar() {
+export default function NavBar() {
   return (
     <Navbar expand="lg" variant="dark" className="navBar active">
       <Container>
