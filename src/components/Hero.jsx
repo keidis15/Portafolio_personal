@@ -1,7 +1,7 @@
 import fotoHero from "../assets/imgs/img-hero.png";
 import Projects from "./Projects";
 import Contact from "./Contact";
-import Tecnology from "./tecnology";
+import Tecnology from "./Tecnology.jsx";
 import Experience from "./Experience";
 
 export default function Hero() {
