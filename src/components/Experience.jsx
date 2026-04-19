@@ -5,7 +5,7 @@ import "../assets/css/Experiencia.css";
 export default function Experience() {
 
   return (
-   <section className="experience-section py-5">
+   <section className="experience-section py-5 " id="experiencia">
       <h2 className="projects-title text-center mb-5 fw-bold">EXPERIENCIA LABORAL</h2>
       <div className="timeline-container">
         {misExperiencias.map((exp, index) => (

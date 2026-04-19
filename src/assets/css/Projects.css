@@ -1,14 +1,165 @@
 /* Contenedor principal de las tarjetas */
+.keyword-badge {
+  display: inline-block;
+  background: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+}
+.project-modal .modal-dialog {
+  max-width: 800px;
+  margin: 1.75rem auto;
+}
+.project-modal .modal-content {
+  max-height: 95vh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  background-color: rgba(13, 13, 26, 0.9); /* Un poco más claro y traslúcido */
+  backdrop-filter: blur(5px);
+}
+.modal-media-container {
+  width: 100%;
+  height: 350px; /* Altura fija para la zona visual */
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.border-purple {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 50px; /* Espacio para la 'X' de cerrar */
+}
+.modal-backdrop.show {
+  background-color: rgba(
+    0,
+    0,
+    0,
+    0.4
+  ) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  opacity: 1 !important;
+}
+.modal-open .modal {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.modal-media-container img,
+.modal-media-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.modal-info-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.project-card.no-image {
+  cursor: pointer;
+  border-left: 4px solid transparent;
+}
+
+.project-card.no-image:hover {
+  border-left: 4px solid #a855f7;
+  background: rgba(168, 85, 247, 0.05);
+}
+.project-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.project-card.no-image {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px;
+  min-height: 250px; /* Para que todas midan lo mismo */
+  background: rgba(13, 13, 26, 0.6);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.project-card.no-image h3 {
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+/* Los badges ahora más ordenados */
+.project-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* El botón de "Ver detalles" más integrado */
+.btn-ver-detalles {
+  align-self: flex-start;
+  background: transparent;
+  color: #a855f7;
+  border: 1px solid #a855f7;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-ver-detalles:hover {
+  background: #a855f7;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+.tech-badge {
+  background-color: rgba(147, 51, 234, 0.1); /* Un morado muy suave */
+  color: #a855f7; /* Color morado brillante */
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* Ajuste para que la descripción no quede pegada */
+.project-description {
+  font-size: 0.9rem;
+  color: #ccc;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  align-items: stretch;
   padding: 20px;
   max-width: 1100px;
   margin: 0 auto;
 }
 
-.projects-title{
+.projects-title {
   color: #fff;
   font-size: 2.5rem;
   text-shadow: 0 0 10px rgba(168, 146, 255, 0.7);
@@ -17,13 +168,15 @@
 
 /* La tarjeta individual */
 .project-card {
-  background: rgba(255, 255, 255, 0.05); /* Fondo semi-transparente */
-  border-radius: 20px;
+  background: rgba(13, 13, 26, 0.562);
+  border-radius: 15px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.2);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   display: flex;
   flex-direction: column;
+  backdrop-filter: blur(10px);
+  padding: 20px;
 }
 
 /* Efecto al pasar el mouse sobre la tarjeta */
@@ -65,12 +218,6 @@
   margin-bottom: 0.8rem;
 }
 
-.project-description {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin-bottom: 1.5rem;
-}
 .project-links {
   display: flex;
   justify-content: flex-start;
@@ -89,37 +236,39 @@
   cursor: pointer;
   text-transform: uppercase;
   font-size: 0.6rem;
+  text-decoration: none;
 }
 
 .btn-project:hover {
   background: #a892ff;
-  color: #1a1a2e; /* Color de tu fondo oscuro */
+  color: #1a1a2e;
   box-shadow: 0 0 15px rgba(168, 146, 255, 0.5);
 }
 
 .project-video-element {
   width: 100%;
-  height: 100%; /* Para que ocupe todo el contenedor */
-  object-fit: cover; /* Mantiene la proporción sin deformar */
+  height: 100%;
+  object-fit: cover;
   display: block;
+  transform: scale(1.05);
 }
 
-/* Asegúrate de que el contenedor tenga una altura fija */
 .project-img-container {
-  height: 200px; 
+  height: 200px;
   overflow: hidden;
-  border-radius: 8px 8px 0 0; /* Si quieres redondear las esquinas superiores */
+  border-radius: 8px 8px 0 0;
+  position: relative;
+  aspect-ratio: 16 / 9;
 }
 
 /* --- Versión Escritorio --- */
 @media (min-width: 1024px) {
   .projects-grid {
-    grid-template-columns: repeat(2, 1fr); /* Dos tarjetas por fila en PC */
+    grid-template-columns: repeat(2, 1fr);
   }
 
-
   .project-card {
-    flex-direction: row; 
+    flex-direction: row;
     align-items: center;
   }
 
@@ -129,5 +278,10 @@
 
   .project-info {
     flex: 1;
+  }
+}
+@media (min-width: 992px) {
+  .project-modal .modal-content {
+    height: 650px;
   }
 }

@@ -4,27 +4,27 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/NavBar.jsx";
 import Hero from "./components/Hero.jsx";
 import Projects from "./components/Projects.jsx";
-import Contact from "./components/Contact.jsx";
-import Tecnology from "./components/Tecnology.jsx";
 import Experience from "./components/Experience.jsx";
-import { Footer } from "./components/Footer.jsx";
 
 function App() {
   return (
     <Router>
       <Navbar />
 
+      {/* El fondo global se aplica aquí */}
       <div className="content-wrapper">
-        <Routes>
-          <Route path="/" element={<Hero />} />
-          <Route path="/experiencia" element={<Experience />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/tecnology" element={<Tecnology />} />
-          <Route path="/contacts" element={<Contact />} />
-          <Route path="*" element={<Hero />} />
-        </Routes>
+        {/* Renderizamos todo uno tras otro */}
+        <Hero />
+
+        <div className="container">
+          {/* Secciones integradas en el mismo scroll */}
+          <Experience />
+
+          <div className="section-divider"></div>
+
+          <Projects />
+        </div>
       </div>
-      <Footer />
     </Router>
   );
 }

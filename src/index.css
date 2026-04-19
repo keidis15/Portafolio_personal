@@ -6,24 +6,34 @@
   --text-secondary: #94a3b8;
   --accent-color: #38bdf8;
 }
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100vh; /* Obliga al fondo a cubrir toda la pantalla */
-  background-color: var(--bg-color);
-  color: #f8fafc;
-}
-
 #root {
   min-height: 100vh;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+
+  background-image: url("../public/bg.png");
+  background-size: cover;
+  background-attachment: fixed;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+}
+
 .navBar {
-  background-color: var(--bg-navcolor);
-  padding: 1rem 2rem;
+  background: transparent !important;
+  backdrop-filter: blur(10px); /* Esto hará que se vea de lujo */
+}
+
+.navBar.active {
+  background-color: rgba(3, 0, 20, 0.8) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.2);
 }
 
 .navBar a {
@@ -48,7 +58,7 @@ body {
   padding: 80px 5%; /* Espacio para la navbar */
 }
 
-.tech-stack-container{
+.tech-stack-container {
   padding: 5px;
 }
 
@@ -62,7 +72,7 @@ body {
   color: #fff;
   font-size: 2.5rem;
   text-shadow: 0 0 10px rgba(168, 146, 255, 0.7);
- padding-bottom: 50px;
+  padding-bottom: 50px;
 }
 
 .tech-icons {
@@ -76,7 +86,9 @@ body {
   align-items: center;
   color: #a892ff; /* Tu color lila */
   font-size: 2.5rem; /* Tamaño del icono */
-  transition: transform 0.3s ease, color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
 }
 
 .tech-item span {
@@ -92,30 +104,27 @@ body {
 }
 
 .tech-item svg {
-    filter: drop-shadow(0 0 5px rgba(168, 146, 255, 0.4));
-    transition: all 0.3s ease;
+  filter: drop-shadow(0 0 5px rgba(168, 146, 255, 0.4));
+  transition: all 0.3s ease;
 }
 
 .tech-item:hover svg {
-    filter: drop-shadow(0 0 10px rgba(168, 146, 255, 0.8));
-    transform: scale(1.1);
+  filter: drop-shadow(0 0 10px rgba(168, 146, 255, 0.8));
+  transform: scale(1.1);
 }
-.bg-footer{
+.bg-footer {
   background: #1e293b;
 }
 
-
 .btn-cv {
   display: inline-block;
-  padding: 10px 25px;
-  background-color: #a892ff; /* Tu color lila */
+  padding: 5px 20px; /* Tu color lila */
   color: #1a1a2e; /* Tu color de fondo oscuro */
   text-decoration: none;
   border-radius: 50px;
   font-weight: bold;
   transition: all 0.3s ease;
-  border: 2px solid #a892ff;
-  
+  border: 1px solid #a892ff;
 }
 
 .btn-cv:hover {
@@ -126,11 +135,11 @@ body {
 }
 
 .nav-item-custom .active {
-    color: #a65ee8 !important;
-    font-weight: bold;
+  color: #a65ee8 !important;
+  font-weight: bold;
 }
 .nav-item-custom:hover {
-    color: #a65ee8 !important;
+  color: #a65ee8 !important;
 }
 
 @media (min-width: 1024px) {

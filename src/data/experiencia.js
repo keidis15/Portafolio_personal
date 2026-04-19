@@ -5,9 +5,9 @@ export const misExperiencias = [
     empresa: "Independiente",
     periodo: "2023 - Actualidad",
     logros: [
-      "Desarrollo de interfaces dinámicas con React y JavaScript profesional.",
-      "Optimización de carga y rendimiento de sitios web.",
-      "Colaboración directa con clientes para soluciones personalizadas."
+     "Desarrollo E2E de interfaces responsivas utilizando React, optimizando la arquitectura técnica para mejorar la retención del usuario.",
+      "Refactorización de código y optimización de rendimiento, logrando una reducción significativa en los tiempos de carga.",
+      "Traducción de necesidades de negocio en arquitecturas funcionales y seguras mediante colaboración directa con clientes."
     ]
   },
   {
@@ -16,9 +16,9 @@ export const misExperiencias = [
     empresa: "Test IO",
     periodo: "Mayo 2024 - Actualidad",
     logros: [
-      "Aseguramiento de calidad mediante pruebas funcionales y de regresión.",
-      "Gestión de hallazgos y bugs utilizando Jira y Postman.",
-      "Enfoque en la estabilidad y mejora continua del software."
+      "Aseguramiento de estabilidad mediante auditorías rigurosas y ejecución de pruebas funcionales y de regresión.",
+      "Identificación de vulnerabilidades críticas y gestión del ciclo de vida de errores mediante Jira y Postman.",
+      "Enfoque estratégico en la calidad del software para garantizar lanzamientos de alta fidelidad antes de su salida a producción."
     ]
   }
 ];
