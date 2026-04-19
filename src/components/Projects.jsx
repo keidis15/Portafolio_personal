@@ -19,7 +19,7 @@ export default function Projects() {
   const misProyectos = [
     {
       id: 1,
-      titulo: "React Digital Library Explorer",
+      titulo: "Digital Library Explorer",
       rol: "Software Developer & API Specialist",
       desc: "Aplicación desarrollada con React que consume una API REST para búsqueda de libros en tiempo real.",
       impacto:
@@ -107,11 +107,11 @@ export default function Projects() {
           show={show}
           onHide={handleClose}
           centered
-          className="project-modal"
+          className="project-modal p-3"
         >
           <Modal.Header
             closeButton
-            className="border-purple text-white justify-content-between align-items-center px-4 py-3"
+            className="border-purple text-white justify-content-center align-items-center px-4 py-3"
           >
             <Modal.Title className="fw-bold">
               {selectedProject.titulo}

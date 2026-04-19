@@ -1,28 +1,44 @@
 /* Contenedor principal de las tarjetas */
-.keyword-badge {
-  display: inline-block;
-  background: rgba(168, 85, 247, 0.1);
-  color: #a855f7;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  margin-right: 8px;
-  margin-bottom: 8px;
-  border: 1px solid rgba(168, 85, 247, 0.2);
+.project-modal .btn-close {
+  position: absolute;
+  top: 20px;
+  right: 15px;
+  z-index: 1051; /* Por encima de todo */
+  background-color: rgba(168, 85, 247, 0.2); /* Un toque púrpura suave */
+  border-radius: 50%;
+  padding: 10px;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.project-modal .btn-close:hover {
+  opacity: 1;
+  transform: scale(1.1);
 }
 .project-modal .modal-dialog {
   max-width: 800px;
   margin: 1.75rem auto;
 }
 .project-modal .modal-content {
-  max-height: 95vh;
+  min-height: 95vh;
   height: auto;
   display: flex;
+  overflow: hidden;
   flex-direction: column;
   border: 1px solid rgba(168, 85, 247, 0.4);
   background-color: rgba(13, 13, 26, 0.9); /* Un poco más claro y traslúcido */
   backdrop-filter: blur(5px);
 }
+.project-modal .modal-header {
+  display: flex;
+  flex-direction: row; /* Por defecto en fila */
+  align-items: center;
+  justify-content: space-between;
+  position: relative; /* Importante para posicionar la X */
+  flex-wrap: wrap; /* Permite que los botones bajen si no caben */
+  gap: 5px;
+}
+
 .modal-media-container {
   width: 100%;
   height: 350px; /* Altura fija para la zona visual */
@@ -40,12 +56,7 @@
   padding-right: 50px; /* Espacio para la 'X' de cerrar */
 }
 .modal-backdrop.show {
-  background-color: rgba(
-    0,
-    0,
-    0,
-    0.4
-  ) !important;
+  background-color: rgba(0, 0, 0, 0.4) !important;
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
   opacity: 1 !important;
@@ -67,9 +78,10 @@
   padding: 20px 25px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #a855f7 rgba(0, 0, 0, 0);
 }
-
 .project-card.no-image {
   cursor: pointer;
   border-left: 4px solid transparent;
@@ -281,7 +293,10 @@
   }
 }
 @media (min-width: 992px) {
-  .project-modal .modal-content {
-    height: 650px;
+
+  .project-modal .modal-content { 
+    height: auto;
+    display: flex;
+    flex-direction: column;
   }
 }
